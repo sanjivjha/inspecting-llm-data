@@ -1,0 +1,109 @@
+Dolly rows 15011 columns ['instruction', 'context', 'response', 'category']
+                           n  ctx_rows  ins_med  ctx_med  resp_med     tok  row_share  tok_share
+category                                                                                        
+open_qa                 3742         0      9.0      0.0      36.0  276390      0.249      0.107
+general_qa              2191         0     10.0      0.0      90.0  302390      0.146      0.117
+classification          2136         0     26.0      0.0      26.0  140729      0.142      0.054
+closed_qa               1773      1773     14.0    165.0      24.0  524220      0.118      0.203
+brainstorming           1766         0     12.0      0.0      54.0  161767      0.118      0.063
+information_extraction  1506      1506     14.0    191.0      29.0  532114      0.100      0.206
+summarization           1188      1188     11.0    188.0      71.0  481429      0.079      0.186
+creative_writing         709         0     14.0      0.0     143.0  165697      0.047      0.064
+largest / smallest category 3742 / 709 = 5.28
+total tokens (cl100k): 2584736 | instruction 245248 | context 1164508 | response 1174980
+context categories: row share 0.298 | token share 0.595
+share of response tokens {'brainstorming': 0.118, 'classification': 0.065, 'closed_qa': 0.063, 'creative_writing': 0.13, 'general_qa': 0.224, 'information_extraction': 0.09, 'open_qa': 0.203, 'summarization': 0.109}
+response tokens: median 44.0 | 95th pct 253.5 | max 5262
+responses of 3 tokens or fewer 623 {'open_qa': 299, 'closed_qa': 132, 'classification': 118, 'information_extraction': 46, 'brainstorming': 13, 'general_qa': 11, 'creative_writing': 4}
+kNN (k=10, MiniLM on instructions): mean agreement 0.426 | chance 0.15
+flagged (7+ of 10 neighbors share one other category): 672 4.48 %
+                        agree  flagged
+category                              
+brainstorming           0.418       60
+classification          0.745       33
+closed_qa               0.276      100
+creative_writing        0.313       46
+general_qa              0.339      158
+information_extraction  0.430       58
+open_qa                 0.457      139
+summarization           0.212       78
+flagged pairs (either direction): {'general_qa | open_qa': 148, 'closed_qa | open_qa': 77, 'brainstorming | general_qa': 56, 'brainstorming | open_qa': 54, 'classification | open_qa': 50}
+general_qa <-> open_qa among flagged 148 22.0 %
+context categories whose neighbors say open_qa 148
+20 random flags (seed 0), read by hand in section 5.2:
+                     category                     maj  majn                                                                                                     instruction
+13004              general_qa                 open_qa     7                                                                              What is a traditional IRA or 401k?
+6513                  open_qa          classification     8                                                   In Japan what color car is reserved for the royal family only
+295             brainstorming                 open_qa     7                                                          What are three most commonly sung lyric soprano arias?
+14427                 open_qa              general_qa     8                                                                              How do I get good at magic tricks?
+1634               general_qa          classification     8                                                              Name 5 different vegetables. List them with dashes
+3342                  open_qa           brainstorming     8                                                                                                 what can you do
+11525                 open_qa  information_extraction     8                                                                            Is it wrong to split the infinitive?
+10821                 open_qa              general_qa     9                                                             Why is pickleball the greatest sport on the planet?
+14564  information_extraction                 open_qa     7  Based on the passage provided, what is the difference between Amdahl's law and the law of diminishing returns?
+8982               general_qa                 open_qa     7                                                                                  Who are co-founders of Google?
+4775               general_qa                 open_qa     7                                                              Why didn’t people like the end of Game of Thrones?
+6353                closed_qa                 open_qa     7                                                   Which DJ Introduced BeatBullyz on the BBC Introducting stage?
+7910                closed_qa                 open_qa     7                                                      Who are the rivals of the Air Force Falcons Football team?
+12411          classification                 open_qa     8                          Tell me whether these words are English or Spanish: dog, cat, perro, gato, house, casa
+14176           summarization          classification     7                                                                                   How are noble gases obtained?
+1627                  open_qa              general_qa     9                                                                              Why do people purchase ski passes?
+11565  information_extraction                 open_qa     7                 Name some of the movies where Johnson acted in and the years in which the movies were released.
+14552              general_qa                 open_qa     7                                                                               When did India gain independence?
+3737                  open_qa              general_qa     7                                                                         What are ways to improve running speed?
+13422                 open_qa          classification     7                                                                       What was the name of Dr Dolittle’s Parrot
+instruction openings (first 2 words): {'what is': 2218, 'what are': 1179, 'give me': 556, 'identify which': 448, 'tell me': 430, 'who is': 349}
+instruction first 4 words: {'identify which instrument is': 277, 'give me a list': 258, 'classify each of the': 226, 'given this paragraph about': 192, 'given a reference text': 183}
+instructions starting "identify which instrument is string or percussion": 228
+UF rows 2000 | turns per chosen {2: 2000}
+Dolly responses: top-10 two-word openings cover 0.065; {'there are': 332, 'here are': 109, '': 97, 'the following': 82, 'in the': 76}
+UF chosen: top-10 two-word openings cover 0.173; {"sure i'd": 65, 'thank you': 46, 'as an': 39, "hello i'm": 37, '': 34}
+UF rejected: top-10 two-word openings cover 0.200; {'thank you': 58, "sure i'd": 56, 'as an': 49, 'of course': 47, "hello i'm": 46}
+Dolly responses: eligible 5388, distinct-1/2/3 = [0.182, 0.706, 0.935]
+UF chosen: eligible 1464, distinct-1/2/3 = [0.157, 0.645, 0.878]
+UF rejected: eligible 1434, distinct-1/2/3 = [0.158, 0.633, 0.866]
+pattern \bas an ai\b [np.float64(0.03), np.float64(2.75), np.float64(4.2)]
+pattern ^\W*sure\b [np.float64(0.21), np.float64(7.25), np.float64(8.4)]
+pattern ^\W*(?:certainly|of course)\b [np.float64(0.03), np.float64(3.6), np.float64(3.75)]
+score_chosen mean 7.85 median 8.0 | score_rejected mean 6.03 median 7.0
+margin counts {0.0: 272, 0.5: 384, 1.0: 380, 1.5: 229, 2.0: 191, 2.5: 77, 3.0: 82, 3.5: 55, 4.0: 80, 4.5: 47, 5.0: 65, 5.5: 49, 6.0: 37, 6.5: 27, 7.0: 17, 7.5: 3, 8.0: 5}
+negative margins 0 | ties 272 13.6 % | margin <= 0.5 656 32.8 %
+median tokens chosen 227.0 rejected 182.0 | equal length 31
+chosen longer, all pairs 0.558
+non-tie pairs 1728 | chosen longer 976 of 1700 with unequal length = 0.574 | binomial p 1.1e-09
+share of non-tie pairs with chosen longer 0.565 95% bootstrap [0.543 0.587]
+     margin  pairs  longer     lo     hi  ct_med  rt_med
+0   tie (0)    272   0.518  0.460  0.577   253.0   265.5
+1  0.5 to 1    764   0.530  0.496  0.564   274.0   236.5
+2  1.5 to 3    579   0.599  0.560  0.637   268.0   195.0
+3    over 3    385   0.582  0.532  0.631    90.0    72.0
+Spearman(log length ratio, margin) 0.102
+words instead of tokens: chosen longer 0.544
+identical chosen and rejected text 12 | scored differently 10 | margins [1.0, 2.0, 1.0, 1.0, 2.0, 0.5, 0.0, 0.0, 1.0, 0.5, 0.5, 1.0] | max tokens 25
+empty rejected 3 [[5.0, 1.0], [7.0, 1.0], [8.5, 1.0]]
+chosen exactly 1,024 tokens 7 | rejected 1 | next longest chosen 995
+endings of the 1,024-token chosen responses ['able: true},', 'lasticSearch', 'nd, carrying', 'orced to the', 's.\n\n10. Cuba', 'r Steel Res.', '.pdf\n\nSakwa,']
+Try it 2: margin >= 1.5 964 | chosen longer 0.592
+duplicate prompts 0 | distinct 2000
+MMLU-Redux files 57 | rows 5700 | columns ['question', 'choices', 'answer', 'error_type', 'source', 'correct_answer', 'potential_reason', 'subject']
+rows per subject [100]
+error_type {'ok': 5330, 'bad_question_clarity': 132, 'wrong_groundtruth': 106, 'multiple_correct_answers': 39, 'no_correct_answer': 36, 'expert': 32, 'bad_options_clarity': 25}
+flagged 370 6.49 %
+top subjects {'virology': 57.0, 'logical_fallacies': 26.0, 'college_chemistry': 25.0, 'human_sexuality': 19.0, 'professional_law': 18.0, 'business_ethics': 15.0}
+subjects with no flag 8 | median subject 3.0 % | subjects at 10% or more 14
+virology types {'ok': 43, 'wrong_groundtruth': 33, 'bad_question_clarity': 14, 'no_correct_answer': 4, 'multiple_correct_answers': 4, 'bad_options_clarity': 2}
+ceiling for a model that is always right, scored on the MMLU key: 0.9814 | virology 0.67
+answer key shares A-D {0: 0.2277, 1: 0.2453, 2: 0.2558, 3: 0.2712} | chi-square p 4.3e-05
+correct_answer python types {'str': 259, 'int': 200, 'float': 15}
+correct_answer spellings {'3': 102, '2': 82, '1': 77, '0': 73, 'C': 18, 'A': 15, 'B': 15, 'D': 8, '2.0': 6, '0.0': 4, '1.0': 4, '2 and 3': 3}
+correct_answer filled 474 | parsed to one option 405
+ok rows with correct_answer 286 | parsed 280 | equal to key 278
+wrong_groundtruth rows 106 | with a parsable correction 101 | correction equal to key 1
+potential_reason with mojibake 36
+duplicated question texts 52
+rows with two identical options 7
+95% half-width of a 70% accuracy on 100 questions 9.0 points
+questions left if flagged rows are dropped 5330
+Try it 3: college_chemistry {'ok': 75, 'wrong_groundtruth': 21, 'no_correct_answer': 2, 'bad_question_clarity': 2} | ceiling 0.79
+Try it 4: always D, all rows 0.2712 | ok rows 0.2756
+done

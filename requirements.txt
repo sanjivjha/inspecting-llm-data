@@ -1,0 +1,14 @@
+datasketch==2.0.0
+gliner==0.2.30
+lingua-language-detector==2.2.0
+matplotlib==3.11.2
+numpy==2.4.6
+pandas==2.3.3
+pyarrow==26.0.1
+scikit-learn==1.9.1
+scipy==1.18.1
+sentence-transformers==6.3.0
+statsmodels==0.15.0
+tiktoken==0.14.0
+torch==2.16.0+cpu
+transformers==5.27.1
