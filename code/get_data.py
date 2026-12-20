@@ -1,4 +1,4 @@
-"""Download the public datasets used in 'What Did the Model Read?' into ../data/.
+"""Download the public datasets used in 'Inspecting LLM Data: What Did the Model Read?' into ../data/.
 
 Run once:  python get_data.py
 """

@@ -1,5 +1,5 @@
 """Chapter 7. Sensitive content.
-Companion code for 'What Did the Model Read?'. Recomputes every number in
+Companion code for 'Inspecting LLM Data: What Did the Model Read?'. Recomputes every number in
 Chapter 7 and redraws Figures 7.1 to 7.4.
 Data: C4 English validation shard 0 (c4_val_00.json.gz), databricks-dolly-15k
 (dolly.jsonl), UltraFeedback binarized test_prefs (uf_test_prefs.parquet), and

@@ -1,5 +1,5 @@
 """Chapter 4. Reading a corpus.
-Companion code for 'What Did the Model Read?'. Recomputes every number in Chapter 4
+Companion code for 'Inspecting LLM Data: What Did the Model Read?'. Recomputes every number in Chapter 4
 and redraws Figures 4.1 to 4.5. Section 4.8 reads Dolly (dolly.jsonl)
 as a retrieval corpus; its embeddings are cached in data/cache_ch04_rag.pkl.
 Data: C4 English validation shard 0 (allenai/c4, ODC-BY), 45,576 documents.

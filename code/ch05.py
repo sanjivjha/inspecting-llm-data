@@ -1,5 +1,5 @@
 """Chapter 5. Instruction, preference and eval sets.
-Companion code for 'What Did the Model Read?'. Recomputes every number in
+Companion code for 'Inspecting LLM Data: What Did the Model Read?'. Recomputes every number in
 Chapter 5 and redraws Figures 5.1 to 5.4.
 Data: databricks-dolly-15k (dolly.jsonl), UltraFeedback binarized test_prefs
 (uf_test_prefs.parquet), MMLU-Redux 2.0 (mmlu_redux/*.arrow).

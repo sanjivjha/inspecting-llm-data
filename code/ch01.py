@@ -1,5 +1,5 @@
 """Chapter 1. Which data do you hold?
-Companion code for 'What Did the Model Read?'. Recomputes every number in
+Companion code for 'Inspecting LLM Data: What Did the Model Read?'. Recomputes every number in
 Chapter 1 and redraws Figures 1.1 to 1.4. Token counts use tiktoken
 cl100k_base throughout. Data: the six datasets in data/ (see Chapter 1)."""
 import os

@@ -1,5 +1,5 @@
 """Chapter 3. Duplicates and near-duplicates.
-Companion code for 'What Did the Model Read?'. Recomputes every number in Chapter 3
+Companion code for 'Inspecting LLM Data: What Did the Model Read?'. Recomputes every number in Chapter 3
 and redraws Figures 3.1 to 3.5.
 Data: databricks-dolly-15k (CC BY-SA 3.0) and C4 English validation shard 0
 (allenai/c4, ODC-BY). Token counts use tiktoken cl100k_base throughout.

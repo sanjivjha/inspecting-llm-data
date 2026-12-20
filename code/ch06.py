@@ -1,5 +1,5 @@
 """Chapter 6. Contamination and leakage.
-Companion code for 'What Did the Model Read?'. Recomputes every number in
+Companion code for 'Inspecting LLM Data: What Did the Model Read?'. Recomputes every number in
 Chapter 6 and redraws Figures 6.1 to 6.4.
 Data: GSM8K (gsm8k_train.parquet, gsm8k_test.parquet), MMLU-Redux 2.0
 (mmlu_redux/*.arrow), C4 English validation shard 0 (c4_val_00.json.gz),

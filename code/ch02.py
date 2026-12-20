@@ -1,5 +1,5 @@
 """Chapter 2. First look at a text dataset.
-Companion code for 'What Did the Model Read?'. Recomputes every number in
+Companion code for 'Inspecting LLM Data: What Did the Model Read?'. Recomputes every number in
 Chapter 2 and redraws Figures 2.1 to 2.3. Token counts use tiktoken
 cl100k_base. Language detection uses lingua (all languages); its results
 are cached in data/cache_ch02_lang.pkl because a full run takes minutes.

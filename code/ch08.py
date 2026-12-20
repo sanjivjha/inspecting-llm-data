@@ -1,5 +1,5 @@
 """Chapter 8. Model outputs, and the decision.
-Companion code for 'What Did the Model Read?'. Recomputes every MT-Bench number
+Companion code for 'Inspecting LLM Data: What Did the Model Read?'. Recomputes every MT-Bench number
 in Chapter 8 and redraws Figures 8.1 to 8.4. Data: lmsys/mt_bench_human_judgments
 (CC BY 4.0), splits human and gpt4_pair, saved as mtb_human.parquet and
 mtb_gpt4_pair.parquet. Also recomputes the Dolly numbers used in the gate trail
