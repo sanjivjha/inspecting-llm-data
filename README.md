@@ -1,6 +1,6 @@
-# What Did the Model Read?: companion code
+# Inspecting LLM Data: What Did the Model Read? (companion code)
 
-Companion code for *What Did the Model Read?* by Sanjiv Kumar Jha (Step by Step series, 2026). Every number and figure in the book is printed by a script here.
+Companion code for *Inspecting LLM Data: What Did the Model Read?* by Sanjiv Kumar Jha (a Step by Step book, 2026). Every number and figure in the book is printed by a script here.
 
 ## Run it
 
@@ -11,7 +11,7 @@ python code/get_data.py      # if the book uses downloaded data; data is not shi
 python code/ch01.py          # one script per chapter
 ```
 
-The notebooks in `notebooks/` mirror the scripts. CPU is enough unless a notebook says otherwise.
+CPU is enough for every script.
 
 Data files are downloaded from their original publishers by `code/get_data.py` and are not redistributed here; see each source's own terms.
 
@@ -26,7 +26,7 @@ One script per chapter. Each recomputes every number printed in its chapter (tex
 ```bash
 pip install pandas numpy scipy matplotlib pyarrow tiktoken \
     datasketch lingua-language-detector sentence-transformers \
-    scikit-learn statsmodels torch transformers
+    scikit-learn statsmodels torch transformers gliner rank-bm25
 python get_data.py        # downloads the public datasets into ../data/
 python ch01.py            # then any chapter, in any order
 ```
@@ -46,3 +46,7 @@ python ch01.py            # then any chapter, in any order
 Token counts use tiktoken `cl100k_base` unless a line says otherwise. Embeddings use `sentence-transformers/all-MiniLM-L6-v2` on CPU.
 
 Data licenses: Dolly 15k CC BY-SA 3.0; C4 ODC-BY; GSM8K MIT; MMLU-Redux 2.0 CC BY 4.0; UltraFeedback binarized MIT; MT-Bench human judgments CC BY 4.0; WikiMIA MIT; Stanford Alpaca CC BY-NC 4.0 (non-commercial; measured in section 5.3, not for training a commercial model); Pythia-160m Apache 2.0. The scripts print counts and masked shapes, never contact details; a few print the opening characters of rows chosen for hand reading.
+
+## License
+
+Code: MIT (see `LICENSE`). Datasets keep their own licenses; `code/get_data.py` names each source, and its terms apply.

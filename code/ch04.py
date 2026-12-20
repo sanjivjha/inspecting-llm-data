@@ -438,6 +438,43 @@ for i, tg in zip(pick, tags):
     print(f'   [{tg}] row {cq.index[i]}: {cq.instruction.iloc[i][:70]!r} | top chunk: {CH.text.values[rank[i, 0]][:60]!r}')
 print('  tags of the 20 read misses', Counter(tags).most_common())
 
+# Hybrid retrieval, current practice: BM25 on words, dense on meaning, fused by reciprocal
+# rank (k = 60), then a cross-encoder reranks the fused top 20. Same questions, same chunks.
+from rank_bm25 import BM25Okapi
+from sentence_transformers import CrossEncoder
+wtok = lambda t: re.findall(r'\w+', t.lower())
+bm = BM25Okapi([wtok(t) for t in CH.text])
+B_ = np.array([bm.get_scores(wtok(q)) for q in cq.instruction])
+rank_b = np.argsort(-B_, axis=1)
+rank_d = np.argsort(-S_, axis=1)
+def rrf(*ranks, k=60, top=20):
+    out = []
+    for i in range(ranks[0].shape[0]):
+        sc = {}
+        for rk in ranks:
+            for pos, j in enumerate(rk[i, :100]):
+                sc[j] = sc.get(j, 0) + 1 / (k + pos + 1)
+        out.append(sorted(sc, key=sc.get, reverse=True)[:top])
+    return np.array(out)
+rank_h = rrf(rank_b, rank_d)
+ce = CrossEncoder('cross-encoder/ms-marco-MiniLM-L6-v2', device='cpu', cache_folder=DATA + 'hf_cache')
+RR = DATA + 'cache_ch04_rerank.npy'
+if not os.path.exists(RR):
+    pairs = [(q, CH.text.values[j]) for q, row in zip(cq.instruction, rank_h) for j in row]
+    np.save(RR, ce.predict(pairs, batch_size=64, show_progress_bar=False).reshape(rank_h.shape))
+rs = np.load(RR)
+rank_r = np.take_along_axis(rank_h, np.argsort(-rs, axis=1), axis=1)
+def recall(rk, k):
+    return (r['chunk_pid'][rk[:, :k]] == r['q_pid'][:, None]).any(1)
+for nm, rk in [('dense', rank_d), ('BM25', rank_b), ('hybrid RRF', rank_h), ('hybrid + rerank', rank_r)]:
+    print(f'  {nm:16s} recall@1 {recall(rk, 1).mean():.4f} recall@5 {recall(rk, 5).mean():.4f}',
+          '| misses at 1', int((~recall(rk, 1)).sum()), 'at 5', int((~recall(rk, 5)).sum()))
+d5, h5 = recall(rank_d, 5), recall(rank_r, 5)
+print('  dense misses at 5 fixed by hybrid + rerank', int((~d5 & h5).sum()), '| new misses', int((d5 & ~h5).sum()))
+rare = [i for i, tg in zip(pick, tags) if tg == 'rare name']
+print('  of the 3 read rare-name misses, found at 5 by hybrid + rerank', int(h5[rare].sum()))
+print('  by tag, read misses found at 5 by hybrid + rerank', Counter(tg for i, tg in zip(pick, tags) if h5[i]).most_common())
+
 # Figure 4.5: chunk lengths and recall at k
 fig, (a1, a2) = new_fig(1, 2, h=4.2)
 a1.hist(CH.tok, bins=np.arange(0, 136, 8), color=BLUE)
