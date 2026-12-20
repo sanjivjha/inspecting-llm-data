@@ -224,6 +224,13 @@ for nm, d in [('human', h), ('gpt4', g)]:
     rng = np.random.default_rng(0)
     B = np.array([(S[i].sum(0) / N[i].sum(0)) for i in (rng.integers(0, 80, 80) for _ in range(2000))])
     lo, hi = np.percentile(B, [2.5, 97.5], axis=0)
+    if nm == 'human':
+        _rv = np.random.default_rng(0)
+        _lg = Lg[Lg.m == 'claude-v1'].s.values
+        _bv = np.array([_lg[_rv.integers(0, len(_lg), len(_lg))].mean() for _ in range(2000)])
+        _j = list(tab['sum'].columns).index('claude-v1')
+        print('  claude-v1 interval width, bootstrap over votes', round(float(np.diff(np.percentile(_bv, [2.5, 97.5]))[0]) * 100, 1),
+              'points | bootstrap over questions', round(float(hi[_j] - lo[_j]) * 100, 1), 'points')
     ranks = (-B).argsort(1).argsort(1) + 1
     out = pd.DataFrame({'win_rate': wr, 'lo': lo, 'hi': hi, 'n': N.sum(0).astype(int),
                         'top_share': (ranks == 1).mean(0),

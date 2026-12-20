@@ -89,6 +89,8 @@ for key, (name, T) in zip(['c4', 'dolly', 'uf'], SETS):
     per1000[name] = g.per_1000_records
     print(f'--- {name} ({len(T):,} records)')
     print(g.to_string())
+_dp = out['dolly'][out['dolly'].type.isin(['email', 'phone'])]
+print('Dolly rows with an email or phone hit (union, to mask):', _dp.doc.nunique())
 
 # ---------------------------------------------------------------- 7.3 precision on a random sample
 R = out['c4']

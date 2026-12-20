@@ -136,6 +136,10 @@ same_i = ni.values[r] == ni.values[c]
 print('  pairs >= 0.8', int(s8.sum()), '| same non-empty context, different instruction',
       int((s8 & same_ctx & ~same_i).sum()), f'({(s8 & same_ctx & ~same_i).sum() / s8.sum():.1%})',
       '| removable', int(removable(r[s8], c[s8], n).sum()))
+_hs = d.instruction.str.contains('who is the founder of House', regex=False).values
+_S = [shingles(t, 5) for t in (ni + ' ' + nc).str.strip()[_hs]]
+_J = [len(a & b) / len(a | b) for x, a in enumerate(_S) for b in _S[x + 1:]]
+print('  template family "who is the founder of House ...":', int(_hs.sum()), 'rows, median prompt Jaccard (k=5)', round(float(np.median(_J)), 3))
 vcx = d.context[d.context != ''].value_counts()
 print('  context passages used by more than one row', int((vcx > 1).sum()), '| rows', int(vcx[vcx > 1].sum()),
       '| most rows for one passage', int(vcx.max()), '| distinct instructions on it',

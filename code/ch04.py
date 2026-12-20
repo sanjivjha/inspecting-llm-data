@@ -240,6 +240,7 @@ rs = np.random.default_rng(0)
 A_ = np.flatnonzero(keep_m & gop)    # all 5: a patent, a school's assessment policy, a spreadsheet-function list,
                                      # a university training module, a test-preparation page (repetition rules)
 B_ = rs.choice(np.flatnonzero(~keep_m & keep_g & (fwi <= 1)), 10, replace=False)
+print('  Gopher keeps and model scores 0 or 1:', int((~keep_m & keep_g & (fwi <= 1)).sum()))
 # B_, read: two event notices (a book-blog swap, a bodybuilding championship), a forum post, an artist's statement, an accounting firm,
 # an office-space advert, a book review, a realtor's credentials, a personal blog, a product description
 for nm_, ix_ in [('model keeps, Gopher drops', A_), ('Gopher keeps, model scores 0 or 1', B_)]:

@@ -5,9 +5,8 @@ One script per chapter. Each recomputes every number printed in its chapter (tex
 ## Setup
 
 ```bash
-pip install pandas numpy scipy matplotlib pyarrow tiktoken \
-    datasketch lingua-language-detector sentence-transformers \
-    scikit-learn statsmodels torch transformers gliner rank-bm25
+pip install -r ../requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+pip install --no-deps gliner==0.2.30   # its metadata caps transformers below 5.23; it runs on 5.27.1
 python get_data.py        # downloads the public datasets into ../data/
 python ch01.py            # then any chapter, in any order
 ```

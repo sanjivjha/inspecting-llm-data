@@ -202,6 +202,10 @@ oa = al.output.map(opening).value_counts()
 print(f'Alpaca outputs: top-10 two-word openings cover {oa.head(10).sum()/len(al):.3f};', oa.head(5).to_dict())
 print('Alpaca outputs with no word at all (numbers, symbols, code):', int((al.output.map(lambda t: len(words(t))) == 0).sum()),
       '| empty:', int((al.output.str.strip() == '').sum()))
+_nw = al.output.map(lambda t: len(words(t))) == 0
+print('Alpaca outputs with no Latin-letter word but letters of another script:',
+      int(sum(n and any(ch.isalpha() and not ch.isascii() for ch in t) for t, n in zip(al.output, _nw))),
+      f'| top-10 openings among outputs with words, share of all outputs {al.output[~_nw].map(opening).value_counts().head(10).sum()/len(al):.3f}')
 ra = [distinct(al.output, n) for n in (1, 2, 3)]
 print(f'Alpaca outputs: eligible {ra[0][1]}, distinct-1/2/3 =', [round(x[0], 3) for x in ra])
 for pat in [r'\bas an ai\b', r'^\W*sure\b']:
